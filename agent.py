@@ -195,4 +195,11 @@ def sqlite_uri(db_path: str, read_only: bool = True) -> str:
         verbose=False,
     )
     return agent, db
+
+    def main():
+    parser = argparse.ArgumentParser(description="SQL Query Agent")
+    parser.add_argument("--db", default="demo.sqlite", help="SQLite database path")
+    parser.add_argument("--question", help="Natural language question (omit for interactive)")
+    parser.add_argument("--allow-write", action="store_true", help="Open the SQLite database read-write instead of read-only")
+    args = parser.parse_args()
 """
