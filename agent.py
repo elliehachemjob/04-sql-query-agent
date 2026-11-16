@@ -202,4 +202,14 @@ def sqlite_uri(db_path: str, read_only: bool = True) -> str:
     parser.add_argument("--question", help="Natural language question (omit for interactive)")
     parser.add_argument("--allow-write", action="store_true", help="Open the SQLite database read-write instead of read-only")
     args = parser.parse_args()
+
+     if args.db == "demo.sqlite" and not os.path.exists("demo.sqlite"):
+        print("🏗️  Creating demo e-commerce database...")
+        create_demo_database("demo.sqlite")
+
+    agent, db = build_agent(args.db, read_only=not args.allow_write)
+    print(f"\n📊 Connected to: {args.db}")
+    print(f"🔒 Mode: {'read-write' if args.allow_write else 'read-only'}")
+    print(f"📋 Tables: {', '.join(db.get_table_names())}\n")
+
 """
