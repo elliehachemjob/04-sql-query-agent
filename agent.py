@@ -212,4 +212,8 @@ def sqlite_uri(db_path: str, read_only: bool = True) -> str:
     print(f"🔒 Mode: {'read-write' if args.allow_write else 'read-only'}")
     print(f"📋 Tables: {', '.join(db.get_table_names())}\n")
 
+if args.question:
+        print(f"❓ Question: {args.question}")
+        result = agent.invoke({"input": args.question})
+        print(f"\n✅ Answer: {result['output']}")
 """
