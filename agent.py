@@ -216,4 +216,16 @@ if args.question:
         print(f"❓ Question: {args.question}")
         result = agent.invoke({"input": args.question})
         print(f"\n✅ Answer: {result['output']}")
+
+         else:
+        print("💬 SQL Agent ready. Ask questions in natural language. Type 'quit' to exit.\n")
+        while True:
+            question = input("You: ").strip()
+            if question.lower() in ("quit", "exit", "q"):
+                break
+            if not question:
+                continue
+            result = agent.invoke({"input": question})
+            print(f"\nAgent: {result['output']}\n")
+
 """
