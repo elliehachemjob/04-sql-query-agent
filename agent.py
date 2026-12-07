@@ -228,4 +228,8 @@ if args.question:
             result = agent.invoke({"input": question})
             print(f"\nAgent: {result['output']}\n")
 
+            if __name__ == "__main__":
+    main()
+Make sure to revise code for today more 
+
 """
